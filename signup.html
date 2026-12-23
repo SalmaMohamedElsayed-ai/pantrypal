@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up - Pantry Pal</title>
+    <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo">Pantry Pal</a>
+            <button id="menu-toggle" aria-label="Open navigation">Menu</button>
+            <nav id="main-nav">
+                <a href="index.html">Home</a>
+                <a href="recipes.html">Find Recipes</a>
+                <a href="recipes.html#categories">Categories</a>
+                <a href="calories.html">Calorie Counter</a>
+                <a href="about.html">About</a>
+                <a href="signup.html">Sign Up</a>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section id="page-signup" class="page active">
+            <div class="container narrow">
+                <h1>Create an Account</h1>
+                <p class="lead">Sign up to join Pantry Pal.</p>
+                <form id="signup-form" class="card-box">
+                    <label for="su-name">Full Name</label>
+                    <input type="text" id="su-name" name="name" placeholder="Enter your name" maxlength="80"
+                        pattern="[A-Za-z][A-Za-z .'-]{1,79}"
+                        title="Use 2 to 80 letters, spaces, apostrophes, dots or hyphens." required="required" />
+                    <label for="su-email">Email</label>
+                    <input type="email" id="su-email" name="email" placeholder="Enter your email" maxlength="120" required="required" />
+                    <label for="su-pass">Password</label>
+                    <input type="password" id="su-pass" name="password" minlength="8" maxlength="72"
+                        title="Use at least 8 characters, including a letter and a number." required="required" />
+                    <label for="su-pass2">Confirm Password</label>
+                    <input type="password" id="su-pass2" name="confirmPassword" minlength="8" maxlength="72" required="required" />
+                    <button type="submit" class="button">Sign Up</button>
+                    <p id="signup-msg" class="error"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>Pantry Pal - Find simple meals with the ingredients you have.</p>
+    </footer>
+    <script type="text/javascript" src="./js/script.js"></script>
+</body>
+</html>

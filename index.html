@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pantry Pal - Ingredient Based Recipe Finder</title>
+    <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo">Pantry Pal</a>
+            <button id="menu-toggle" aria-label="Open navigation">Menu</button>
+            <nav id="main-nav">
+                <a href="index.html">Home</a>
+                <a href="recipes.html">Find Recipes</a>
+                <a href="recipes.html#categories">Categories</a>
+                <a href="calories.html">Calorie Counter</a>
+                <a href="about.html">About</a>
+                <a href="signup.html">Sign Up</a>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section id="page-home" class="page active">
+            <div class="hero">
+                <div class="container">
+                    <h1>What can you cook today?</h1>
+                    <p>Choose the ingredients you have and find a simple recipe.</p>
+                    <a href="recipes.html" class="button">Find a Recipe</a>
+                </div>
+            </div>
+            <div class="container">
+                <h2>How It Works</h2>
+                <div class="steps">
+                    <div class="step"><h3>1. Choose Ingredients</h3><p>Select the food you have at home.</p></div>
+                    <div class="step"><h3>2. Find a Recipe</h3><p>See recipes that match your ingredients.</p></div>
+                    <div class="step"><h3>3. Start Cooking</h3><p>Follow the instructions and enjoy your meal.</p></div>
+                </div>
+                <h2>Some Recipes</h2>
+                <div id="home-featured" class="recipe-grid"></div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>Pantry Pal - Find simple meals with the ingredients you have.</p>
+    </footer>
+    <script type="text/javascript" src="./js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Find Recipes - Pantry Pal</title>
+    <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo">Pantry Pal</a>
+            <button id="menu-toggle" aria-label="Open navigation">Menu</button>
+            <nav id="main-nav">
+                <a href="index.html">Home</a>
+                <a href="recipes.html">Find Recipes</a>
+                <a href="recipes.html#categories">Categories</a>
+                <a href="calories.html">Calorie Counter</a>
+                <a href="about.html">About</a>
+                <a href="signup.html">Sign Up</a>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section id="page-search" class="page active">
+            <div class="container">
+                <h1>Search by Ingredients</h1>
+                <p class="lead">Select the ingredients you have.</p>
+                <form id="search-form">
+                    <fieldset>
+                        <legend>Available Ingredients</legend>
+                        <div id="ingredient-list" class="checkbox-grid"></div>
+                    </fieldset>
+                    <label for="filter-time">Maximum Cooking Time</label>
+                    <select id="filter-time">
+                        <option value="0">Any time</option>
+                        <option value="15">15 minutes</option>
+                        <option value="30">30 minutes</option>
+                        <option value="60">60 minutes</option>
+                    </select>
+                    <button type="submit" class="button">Search</button>
+                    <button type="button" id="clear-search" class="button secondary">Clear</button>
+                    <p id="search-error" class="error"></p>
+                </form>
+            </div>
+        </section>
+
+        <section id="page-categories" class="page">
+            <div class="container" id="categories">
+                <h1>Recipe Categories</h1>
+                <p class="lead">Choose a category to see its recipes.</p>
+                <div id="category-grid" class="category-grid">
+                    <button type="button" class="category-card" data-category="Egyptian">Egyptian Food</button>
+                    <button type="button" class="category-card" data-category="Quick">Quick Meals</button>
+                    <button type="button" class="category-card" data-category="Beginner">Beginner Recipes</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-results" class="page">
+            <div class="container">
+                <h1 id="results-title">Search Results</h1>
+                <p id="results-info" class="lead"></p>
+                <div id="results-grid" class="recipe-grid"></div>
+                <a href="#search" id="new-search-link" class="button secondary">New Search</a>
+            </div>
+        </section>
+
+        <section id="page-details" class="page">
+            <div class="container">
+                <a href="#results" id="back-results-link" class="back-link">Back to Results</a>
+                <div id="details-box"></div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>Pantry Pal - Find simple meals with the ingredients you have.</p>
+    </footer>
+    <script type="text/javascript" src="./js/script.js"></script>
+</body>
+</html>

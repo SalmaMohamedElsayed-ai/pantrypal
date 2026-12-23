@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calorie Counter - Pantry Pal</title>
+    <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo">Pantry Pal</a>
+            <button id="menu-toggle" aria-label="Open navigation">Menu</button>
+            <nav id="main-nav">
+                <a href="index.html">Home</a>
+                <a href="recipes.html">Find Recipes</a>
+                <a href="recipes.html#categories">Categories</a>
+                <a href="calories.html">Calorie Counter</a>
+                <a href="about.html">About</a>
+                <a href="signup.html">Sign Up</a>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section id="page-calories" class="page active">
+            <div class="container narrow">
+                <h1>Calorie Counter</h1>
+                <p class="lead">Add food items to calculate their approximate calories.</p>
+                <form id="calorie-form" class="card-box">
+                    <label for="food-select">Choose Food</label>
+                    <select id="food-select"></select>
+                    <label for="food-grams">Amount in grams</label>
+                    <input type="number" id="food-grams" min="1" value="100" required="required" />
+                    <label for="calorie-goal">Daily Calorie Goal</label>
+                    <input type="number" id="calorie-goal" min="1" value="2000" required="required" />
+                    <button type="submit" class="button">Add Food</button>
+                </form>
+                <div class="table-container">
+                    <table>
+                        <thead><tr><th>Food</th><th>Grams</th><th>Calories</th><th>Action</th></tr></thead>
+                        <tbody id="calorie-body"></tbody>
+                    </table>
+                </div>
+                <div class="total-box">
+                    <p>Total: <strong id="calorie-total">0</strong> kcal</p>
+                    <p id="calorie-remaining"></p>
+                    <button type="button" id="calorie-clear" class="button secondary">Clear List</button>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>Pantry Pal - Find simple meals with the ingredients you have.</p>
+    </footer>
+    <script type="text/javascript" src="./js/script.js"></script>
+</body>
+</html>
