@@ -1,7 +1,17 @@
+
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
+}
+
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
 }
 
 body {
@@ -11,16 +21,21 @@ body {
     line-height: 1.6;
 }
 
+/* Main container */
+
 .container {
     width: 90%;
     max-width: 1100px;
-    margin: auto;
+    min-width: 0;
+    margin: 0 auto;
     padding: 30px 0;
 }
 
 .narrow {
     max-width: 750px;
 }
+
+/* Header and navigation */
 
 header {
     background: white;
@@ -64,6 +79,8 @@ nav a:hover,
     padding: 7px 12px;
 }
 
+/* Home hero section */
+
 .hero {
     background: #c96b4f;
     color: white;
@@ -79,6 +96,8 @@ nav a:hover,
 .hero p {
     margin-bottom: 25px;
 }
+
+/* Buttons */
 
 .button {
     display: inline-block;
@@ -111,6 +130,8 @@ nav a:hover,
     padding: 7px 12px;
 }
 
+/* Headings and paragraphs */
+
 h1 {
     margin-bottom: 10px;
 }
@@ -125,22 +146,32 @@ h2 {
     margin-bottom: 20px;
 }
 
+/* Page navigation */
+
 .page {
     display: none;
-    min-height: 70vh;
+    min-height: calc(100vh - 150px);
 }
 
 .page.active {
     display: block;
 }
 
+.page.active {
+    display: block;
+}
+
+/* Cards and grids */
+
 .steps,
 .recipe-grid,
 .category-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
     gap: 18px;
     margin: 20px 0;
+    width: 100%;
+    min-width: 0;
 }
 
 .step,
@@ -152,10 +183,19 @@ h2 {
     padding: 20px;
     border-radius: 8px;
     box-shadow: 0 2px 8px #dddddd;
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
 }
 
 .step {
     text-align: center;
+}
+
+.recipe-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
 }
 
 .recipe-card h3 {
@@ -165,6 +205,11 @@ h2 {
 
 .recipe-card p {
     margin: 5px 0;
+}
+
+.recipe-card .card-body {
+    width: 100%;
+    min-width: 0;
 }
 
 .category-card {
@@ -178,6 +223,12 @@ h2 {
     background: #f8e8dc;
 }
 
+/* Forms */
+
+form {
+    min-width: 0;
+}
+
 form label {
     display: block;
     font-weight: bold;
@@ -189,7 +240,9 @@ input[type="email"],
 input[type="password"],
 input[type="number"],
 select {
+    display: block;
     width: 100%;
+    min-width: 0;
     padding: 10px;
     margin: 5px 0 12px;
     border: 1px solid #cccccc;
@@ -197,12 +250,26 @@ select {
     background: white;
 }
 
+/* Sign up form */
+
+#signup-form {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px #dddddd;
+    width: 100%;
+    max-width: 100%;
+}
+
+/* Fieldsets and checkboxes */
+
 fieldset {
     border: 1px solid #cccccc;
     border-radius: 6px;
     padding: 15px;
     margin-bottom: 18px;
     background: white;
+    min-width: 0;
 }
 
 legend {
@@ -221,10 +288,23 @@ legend {
     margin: 3px 8px 3px 0;
 }
 
+input[type="checkbox"] {
+    margin-right: 5px;
+}
+
+/* Messages */
+
 .error {
     color: #b3261e;
     margin-top: 10px;
 }
+
+.success {
+    color: #237a3b;
+    margin-top: 10px;
+}
+
+/* Recipe details */
 
 .back-link {
     display: inline-block;
@@ -237,12 +317,16 @@ legend {
     background: white;
     padding: 25px;
     border-radius: 8px;
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 #details-box li {
     margin-left: 22px;
     padding: 3px;
 }
+
+/* Tables */
 
 table {
     width: 100%;
@@ -263,6 +347,13 @@ th {
     color: white;
 }
 
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* Calorie counter */
+
 .total-box {
     margin-top: 20px;
 }
@@ -280,9 +371,13 @@ th {
     text-decoration: underline;
 }
 
+/* Lists */
+
 ul {
     margin: 10px 0 10px 22px;
 }
+
+/* Footer */
 
 footer {
     background: #333333;
@@ -292,7 +387,25 @@ footer {
     margin-top: 30px;
 }
 
+/* Focus and disabled states */
+
+input:focus,
+select:focus,
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid #b94d36;
+    outline-offset: 2px;
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+/* Mobile layout */
+
 @media (max-width: 750px) {
+
     .header-content {
         flex-wrap: wrap;
     }
@@ -323,18 +436,37 @@ footer {
     table {
         font-size: 14px;
     }
+
+    #signup-form {
+        padding: 20px;
+    }
 }
 
-input:focus, select:focus, button:focus-visible, a:focus-visible {
-    outline: 2px solid #b94d36;
-    outline-offset: 2px;
-}
-input[type="checkbox"] { margin-right: 5px; }
-button:disabled { opacity: .6; cursor: not-allowed; }
-.success { color: #237a3b; margin-top: 10px; }
-.recipe-card { display: flex; flex-direction: column; }
-.recipe-card .card-body { width: 100%; }
-.table-container {
-    width: 100%;
-    overflow-x: auto;
+/* Very narrow screens */
+
+@media (max-width: 250px) {
+
+    .steps,
+    .recipe-grid,
+    .category-grid {
+        gap: 6px;
+    }
+
+    .step,
+    .recipe-card,
+    .category-card {
+        padding: 8px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    h2 {
+        font-size: 18px;
+    }
+
+    #signup-form {
+        padding: 12px;
+    }
 }
