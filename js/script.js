@@ -1,4 +1,3 @@
-
 var ingredients = ["fava beans", "tomato", "onion", "lentils", "carrot", "eggs", "cheese", "milk", "pasta", "chicken", "rice"];
 var foods = [
     { name: "Rice", calories: 130 }, { name: "Pasta", calories: 158 },
@@ -9,21 +8,25 @@ var calorieItems = [];
 
 function getElement(id) { return document.getElementById(id); }
 
-function showPage(pageName) {
-    var pages = document.getElementsByClassName("page");
-    for (var i = 0; i < pages.length; i++) pages[i].classList.remove("active");
-    getElement("page-" + pageName).classList.add("active");
-    getElement("main-nav").classList.remove("open");
+function showRecipePanel(panelName) {
+    var panelIds = ["page-search", "page-categories", "page-results", "page-details"];
+    for (var i = 0; i < panelIds.length; i++) {
+        var panel = getElement(panelIds[i]);
+        if (panel) panel.classList.remove("active");
+    }
+    var target = getElement("page-" + panelName);
+    if (target) target.classList.add("active");
     window.scrollTo(0, 0);
 }
 
 function makeRecipeCard(recipe) {
+    var destination = getElement("details-box") ? "" : ' onclick="window.location.href=\'recipes.html?recipe=' + Number(recipe.id) + '\'"';
     return '<div class="recipe-card"><div class="card-body">' +
         '<h3>' + escapeHTML(recipe.name) + '</h3>' +
         '<p>' + escapeHTML(recipe.cuisine) + '</p>' +
         '<p>Cooking time: ' + Number(recipe.time) + ' minutes</p>' +
         '<p>Calories: ' + Number(recipe.calories) + ' kcal</p>' +
-        '<button class="button small" data-recipe="' + Number(recipe.id) + '">View Recipe</button>' +
+        '<button type="button" class="button small" data-recipe="' + Number(recipe.id) + '"' + destination + '>View Recipe</button>' +
         '</div></div>';
 }
 
@@ -40,7 +43,7 @@ function showResults(list, title) {
     for (var i = 0; i < list.length; i++) html += makeRecipeCard(list[i]);
     if (list.length === 0) html = "<p>No recipes found. Try different ingredients.</p>";
     getElement("results-grid").innerHTML = html;
-    showPage("results");
+    showRecipePanel("results");
 }
 
 async function loadRecipes(selectedIngredients, maxTime, category) {
@@ -71,7 +74,8 @@ async function showRecipe(id) {
             "<p>Calories: " + Number(recipe.calories) + " kcal</p>" +
             "<h2>Ingredients</h2><ul>" + ingredientList + "</ul>" +
             "<h2>Steps</h2><ol>" + stepsList + "</ol>";
-        showPage("details");
+        showRecipePanel("details");
+        history.replaceState(null, "", "recipes.html?recipe=" + encodeURIComponent(id));
     } catch (error) {
         alert(error.message);
     }
@@ -81,7 +85,7 @@ function buildIngredients() {
     var html = "";
     for (var i = 0; i < ingredients.length; i++) {
         html += '<label class="ingredient-option"><input type="checkbox" value="' +
-            escapeHTML(ingredients[i]) + '"> ' + escapeHTML(ingredients[i]) + '</label>';
+            escapeHTML(ingredients[i]) + '" /> ' + escapeHTML(ingredients[i]) + '</label>';
     }
     getElement("ingredient-list").innerHTML = html;
 }
@@ -126,7 +130,7 @@ function updateCalories() {
         total += calorieItems[i].calories;
         html += "<tr><td>" + escapeHTML(calorieItems[i].name) + "</td><td>" + calorieItems[i].grams +
             "</td><td>" + calorieItems[i].calories +
-            '</td><td><button class="remove-button" data-remove="' + i + '">Remove</button></td></tr>';
+            '</td><td><button type="button" class="remove-button" data-remove="' + i + '">Remove</button></td></tr>';
     }
     if (calorieItems.length === 0) html = '<tr><td colspan="4">No food added yet.</td></tr>';
     getElement("calorie-body").innerHTML = html;
@@ -192,50 +196,84 @@ async function signUp(event) {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
-    buildIngredients();
-    buildFoodList();
-    updateCalories();
-
-    loadRecipes([], 0, "featured").then(function (featured) {
-        getElement("home-featured").innerHTML = featured.slice(0, 3).map(makeRecipeCard).join("");
-    }).catch(function () {
-        getElement("home-featured").textContent = "Recipes will appear after the database is connected.";
-    });
-
-    var navigationLinks = document.querySelectorAll("[data-page]");
-    for (var i = 0; i < navigationLinks.length; i++) {
-        navigationLinks[i].addEventListener("click", function (event) {
-            event.preventDefault();
-            showPage(this.getAttribute("data-page"));
-        });
-    }
-    getElement("menu-toggle").addEventListener("click", function () {
+    var menuToggle = getElement("menu-toggle");
+    if (menuToggle) menuToggle.addEventListener("click", function () {
         getElement("main-nav").classList.toggle("open");
     });
-    getElement("search-form").addEventListener("submit", searchRecipes);
-    getElement("clear-search").addEventListener("click", function () {
-        getElement("search-form").reset();
-        getElement("search-error").textContent = "";
-    });
-    getElement("category-grid").addEventListener("click", function (event) {
-        var category = event.target.getAttribute("data-category");
-        if (category) openCategory(category);
-    });
-    document.addEventListener("click", function (event) {
-        var recipeId = event.target.getAttribute("data-recipe");
+
+    if (getElement("home-featured")) {
+        loadRecipes([], 0, "featured").then(function (featured) {
+            getElement("home-featured").innerHTML = featured.slice(0, 3).map(makeRecipeCard).join("");
+        }).catch(function () {
+            getElement("home-featured").textContent = "Recipes will appear after the database is connected.";
+        });
+    }
+
+    if (getElement("ingredient-list")) buildIngredients();
+    if (getElement("search-form")) {
+        getElement("search-form").addEventListener("submit", searchRecipes);
+        getElement("clear-search").addEventListener("click", function () {
+            getElement("search-form").reset();
+            getElement("search-error").textContent = "";
+        });
+        getElement("category-grid").addEventListener("click", function (event) {
+            var category = event.target.getAttribute("data-category");
+            if (category) openCategory(category);
+        });
+        getElement("new-search-link").addEventListener("click", function (event) {
+            event.preventDefault();
+            showRecipePanel("search");
+        });
+        getElement("back-results-link").addEventListener("click", function (event) {
+            event.preventDefault();
+            showRecipePanel("results");
+        });
+        getElement("results-grid").addEventListener("click", function (event) {
+            var recipeId = event.target.getAttribute("data-recipe");
+            if (recipeId) showRecipe(recipeId);
+        });
+
+        var recipeId = new URLSearchParams(window.location.search).get("recipe");
         if (recipeId) showRecipe(recipeId);
-        var removeIndex = event.target.getAttribute("data-remove");
-        if (removeIndex !== null) {
-            calorieItems.splice(Number(removeIndex), 1);
-            updateCalories();
-        }
-    });
-    getElement("calorie-form").addEventListener("submit", addFood);
-    getElement("calorie-goal").addEventListener("input", updateCalories);
-    getElement("calorie-clear").addEventListener("click", function () {
-        calorieItems = [];
+    }
+
+    if (getElement("food-select")) {
+        buildFoodList();
         updateCalories();
-    });
-    getElement("signup-form").addEventListener("submit", signUp);
-    showPage("home");
+        getElement("calorie-form").addEventListener("submit", addFood);
+        getElement("calorie-goal").addEventListener("input", updateCalories);
+        getElement("calorie-clear").addEventListener("click", function () {
+            calorieItems = [];
+            updateCalories();
+        });
+        getElement("calorie-body").addEventListener("click", function (event) {
+            var removeIndex = event.target.getAttribute("data-remove");
+            if (removeIndex !== null) {
+                calorieItems.splice(Number(removeIndex), 1);
+                updateCalories();
+            }
+        });
+    }
+
+       if (getElement("signup-form")) {
+        getElement("signup-form").addEventListener("submit", signUp);
+    }
+
+    var page = window.location.hash.replace("#", "");
+
+    if (page === "categories") {
+        showRecipePanel("categories");
+    } else {
+        showRecipePanel("search");
+    }
+
+window.addEventListener("hashchange", function () {
+    var page = window.location.hash.replace("#", "");
+
+    if (page === "categories") {
+        showRecipePanel("categories");
+    } else if (page === "search" || page === "") {
+        showRecipePanel("search");
+    }
+});
 });
